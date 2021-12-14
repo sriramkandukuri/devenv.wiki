@@ -1,21 +1,5 @@
 Install gitbash to use Mingw rather than windows cmd
 
-## Install Fonts
-
-Install nerd fonts from 
-- (Github)[https://github.com/ryanoasis/nerd-fonts/releases]
-- NerdFonts (Website)[https://www.nerdfonts.com/]
-
-I prefer FantasqueSansMono Nerd Font
-
-in powershell you can use below script for installing all fonts
-
-```
-git clone --depth 1 https://github.com/ryanoasis/nerd-fonts.git
-cd nerd-fonts.git
-.\install.ps1
-```
-
 ## bashrc
 
 Add below code to `/etc/bash.bashrc`
@@ -43,10 +27,49 @@ setup_ssh ()
         TERM=xterm-256color ssh -o ServerAliveInterval=60 $@ "chmod 700 .ssh; chmod 640 .ssh/authorized_keys";
         cd -
 }
+
+get_nerdfonts()
+{
+	git clone --depth 1 https://github.com/ryanoasis/nerd-fonts.git
+	if [ -d ./temp ];then
+		rm -rf ./temp/*
+	else
+		mkdir temp
+	fi
+	for i in $(find ./nerd-fonts/patched-fonts -name "*.ttf" -o -name "*.otf"|sed -e 's/ /___/g')
+	do
+		src=$(echo $i | sed -e 's/___/\ /g')
+		echo $src
+		cp "$src" ./temp/
+	done
+        rm -rf nerd-fonts
+        mv temp nerdfonts
+}
+
 export DISPLAY=localhost:0
 
 alias ssh="ssh -XYC"
+alias sbash="source /etc/bash.bashrc"
+
 ```
+
+After updating `bashrc` close and reopen GitBash
+
+## Install Fonts
+
+Install nerd fonts from 
+- (Github)[https://github.com/ryanoasis/nerd-fonts/releases]
+- NerdFonts (Website)[https://www.nerdfonts.com/]
+
+I prefer FantasqueSansMono Nerd Font
+
+### Install all fonts
+
+- Open GitBash and run `get_nerdfonts` this creates `nerdfonts` directory
+- Open `Font Settings` from start menu
+- Open Windows explorer and go to the path where nerdfonts directory created
+- Drag and drop `nerdfonts` directory to `Font Settings` window
+
 
 ## GitBash UI Settings
 
@@ -61,7 +84,3 @@ Font selection
 Set `Ctrl+Mouse` to send all mouse events to Gitbash instead of application running inside Gitbash
 
 > Options -> Mouse -> Application mouse mode -> Modifier for overriding default -> select `Ctrl`
-
-
-
-
