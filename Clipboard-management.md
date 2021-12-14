@@ -1,6 +1,6 @@
 If you are working on windows and you are running devenv on any remote linux server please follow below steps for sharing clipboard.
 
-Make sure you are on latest commit of devenv 'cd ~/devenv; git pull` is always recommended
+Make sure you are on latest commit of devenv `cd ~/devenv; git pull` is always recommended
 
 ## Setup
 
