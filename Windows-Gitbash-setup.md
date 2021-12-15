@@ -84,3 +84,15 @@ Font selection
 Set `Ctrl+Mouse` to send all mouse events to Gitbash instead of application running inside Gitbash
 
 > Options -> Mouse -> Application mouse mode -> Modifier for overriding default -> select `Ctrl`
+
+## Install and use emojis
+
+In Git Bash Copy https://raw.githubusercontent.com/wiki/mintty/mintty/getemojis to /usr/bin/ if not exist already
+
+- Navigate to C:\Program Files\Git\usr\share\mintty\emojis
+- Run getemoji -d
+- Run getemoji .
+- Copy the images from 1 into apple
+
+Select emojis from GUI Options -> Text -> Emojis
+
