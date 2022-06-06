@@ -2,15 +2,13 @@ If you are working on windows and you are running devenv on any remote linux ser
 
 Make sure you are on latest commit of devenv `cd ~/devenv; git pull` is always recommended
 
-## Setup
+## Setup X-server
 
 ```
 Windows(GitBash) -> linux(devenv)
 ```
 
-Start xserver on windows I prefer [VcXsrv](https://github.com/ArcticaProject/vcxsrv), it is suggested to place a shortcut in startup directory so by default xserver runs on windows.
-
-Add below line to GitBash bashrc `/etc/bash.bashrc`
+Download and instal xserver on windows I prefer [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
 
 ```
 export DISPLAY=localhost:0
@@ -21,6 +19,13 @@ Then connect to any linux host using below command which allows xforwarding with
 ```
 ssh -XYC <user>@<remote host ip>
 ```
+## Run X-server at Startup
+
+Run XLaunch, choose your desired settings, and click "Save configuration" just before Finish.
+
+Save the config file in your Startup folder which you can find by hitting `Windows key + r` and running `shell:startup`.
+
+Add below line to GitBash bashrc `/etc/bash.bashrc`
 
 ## Usage
 
